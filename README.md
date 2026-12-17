@@ -15,7 +15,7 @@
 |------|-----|
 | 仓 | `z-opc-foundation/z-frontend-common`（本仓） |
 | npm 包 | `@yuku123/z-frontend-common`（scope 沿用 yuku123，与 0.1.x/0.2.x 旧线连续） |
-| 当前版本 | `1.6.1`（`package.json` 现读） —— 1.0 语义：§1-§16 规范化起点；1.1.x 在其上追加扁平 ui 组件桶；1.2.0 追加 `./code` 代码编辑器子路径（ZCodeEditor + 自研 g4 语法桥）；1.3.0 追加 §17 统一侧栏件（MenuTree + SidebarShell）；1.3.1 给 SidebarShell 补纯文字 title 槽；1.4.0 追加 §17 对话过程时间线件（ProcessTimeline）；1.5.0 追加 §26「认知范式」块级结构件（`./blocks` 子路径 + `./blocks.css`）；1.6.0 把 design token 整体换成认知范本 token 集（主色 #0052d9 / 圆角阶梯 / 页面级零阴影），并由 `AppLayout` 直接把该主题注入 antd；1.6.1 补齐浮层/输入圆角、贴边主区与无卡片空态。0.1.x 是 pre-§16 形态；0.2.x 内嵌 react-dom 已废弃 |
+| 当前版本 | `1.7.0`（`package.json` 现读） —— 1.0 语义：§1-§16 规范化起点；1.1.x 在其上追加扁平 ui 组件桶；1.2.0 追加 `./code` 代码编辑器子路径（ZCodeEditor + 自研 g4 语法桥）；1.3.0 追加 §17 统一侧栏件（MenuTree + SidebarShell）；1.3.1 给 SidebarShell 补纯文字 title 槽；1.4.0 追加 §17 对话过程时间线件（ProcessTimeline）；1.5.0 追加 §26「认知范式」块级结构件（`./blocks` 子路径 + `./blocks.css`）；1.6.0 把 design token 整体换成认知范本 token 集（主色 #0052d9 / 圆角阶梯 / 页面级零阴影），并由 `AppLayout` 直接把该主题注入 antd；1.6.1 补齐浮层/输入圆角、贴边主区与无卡片空态；1.7.0 给 SidebarShell 补右缘拖拽调宽（所有用本壳的菜单树都能拖，双击回默认宽度）。0.1.x 是 pre-§16 形态；0.2.x 内嵌 react-dom 已废弃 |
 | 技术栈 | React 19 + antd 6 + react-router-dom 7 + Vite 6（lead 005 §3.0 版本线单一尺子） |
 | 产物 | ESM **5 入口**（`formats: ['es']`）：`dist/index.js`（主桶）+ `dist/ui.js`（扁平 ui 桶）+ `dist/ui-echarts.js`（`ui/echarts` 子路径）+ `dist/code.js`（`./code` 代码编辑器子路径，CodeMirror 6 + 自研 g4 语法桥全量打入）+ `dist/blocks.js`（`./blocks` 块级结构件子路径） |
 | 打包策略 | external 精确 **9** 个包 + **1** 条前缀规则（`echarts/*`）：react / react-dom / react-dom/client / react/jsx-runtime / react-router-dom / antd / @ant-design/icons / axios / echarts |
@@ -83,6 +83,7 @@ const MOCK_AUTH = { username: 'admin', password: '123456', user: { name: 'admin'
 
 ## 历史
 
+- `1.7.0`：`SidebarShell` 补**右缘拖拽调宽** —— 整条右缘都是 `col-resize` 把手（按住左右拖动改宽度，hover 出现主色指示线），双击恢复传入的默认宽度；宽度按 `storageKey` 持久化（键 = `storageKey + '__w'`），拖拽过程直写 DOM 不触发 React 重渲染。⇒ 所有用本壳的菜单树（生活/培训/认知/系统/运维/开发/产研）自动获得同一手感，不必每个面各写一套拖拽实现
 - `1.2.0`：新增 `./code` 代码编辑器子路径 —— `ZCodeEditor`（CodeMirror 6 壳）+ 语言注册表 + `defineAntlrLanguage` 式自研 g4 桥（antlr.js：ANTLR4 JavaScript target 生成物直接驱动「token 流高亮」与「parser 语法探测」，不依赖 Monarch/Lezer）。首批自研语法来自 z-util：SQLLexer（z-util-expr-sql，注释改 HIDDEN 通道的包内副本，grammars/ 留源）出 sql-antlr；JsonLexer+JsonParser（z-util-parser-json）出 json-antlr 全量语法探测。codemirror 全家 + antlr4 为本包 dependencies、全量打入本子路径产物，消费方零额外声明
 - `0.1.0 – 0.1.6`：早期形态（pre-§16），源码曾位于 `yuku123/z-opc` 仓的 `z-frontend-common/` 子目录
 - `0.2.x`：内嵌 react-dom 的失败尝试线，已废弃

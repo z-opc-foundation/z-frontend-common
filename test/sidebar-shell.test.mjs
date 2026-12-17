@@ -107,3 +107,47 @@ test('把手贴分隔带：展开跨线、收起贴内容左缘', () => {
     assert.match(src, /\.zfc-sbs-handle\{[^}]*right:-9px/);
     assert.match(src, /\.zfc-sbs\.is-collapsed \.zfc-sbs-handle\{[^}]*left:0/);
 });
+
+test('右缘拖拽把手存在：所有用本壳的菜单树都能拖宽', () => {
+    const html = renderToStaticMarkup(
+        createElement(SidebarShell, { width: 220 }, createElement('nav', null, '菜单'))
+    );
+    assert.match(html, /class="zfc-sbs-resize"/);
+    assert.match(html, /role="separator"/);
+    assert.match(html, /aria-orientation="vertical"/);
+    assert.match(html, /拖动调整菜单宽度/);
+});
+
+test('拖过的宽度优先于 width prop（按 storageKey 持久化）', () => {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+    try {
+        Object.defineProperty(globalThis, 'localStorage', {
+            configurable: true,
+            value: {
+                getItem: (k) => (k === 'ft_demo__w' ? '300' : null),
+                setItem: () => {},
+                removeItem: () => {},
+            },
+        });
+        const html = renderToStaticMarkup(
+            createElement(SidebarShell, { width: 220, storageKey: 'ft_demo' }, '菜单')
+        );
+        assert.match(html, /width:300/);
+        assert.match(html, /min-width:300/);
+    } finally {
+        if (descriptor) Object.defineProperty(globalThis, 'localStorage', descriptor);
+        else delete globalThis.localStorage;
+    }
+});
+
+test('双击把手恢复默认宽度；拖拽期间走 DOM 直写不走 React 重渲染', () => {
+    const src = fs.readFileSync(
+        path.join(REPO_ROOT, 'src/components/ui/SidebarShell.jsx'),
+        'utf8'
+    );
+    assert.match(src, /onDoubleClick=\{onResizeDoubleClick\}/);
+    assert.match(src, /localStorage\.removeItem\(widthKey\)/);
+    assert.match(src, /el\.style\.width = `\$\{next\}px`/);
+    assert.match(src, /\.zfc-sbs-resize\{[^}]*cursor:col-resize/);
+});
+
