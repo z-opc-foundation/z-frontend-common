@@ -65,6 +65,7 @@ function mount(routerRoot, props = {}) {
         if (id.endsWith('tokens')) return { antdTheme: {}, __esModule: true }
         if (id.endsWith('MenuTree.jsx')) return { default: 'menu', __esModule: true }
         if (id.endsWith('SidebarShell.jsx')) return { default: 'sidebar', __esModule: true }
+        if (id.endsWith('SidebarMenu.jsx')) return { default: 'menu', __esModule: true }
         return require(id)
     }
     new Function('require', 'module', 'exports', 'window', 'localStorage', compiled)(mockRequire, module, module.exports, window, { removeItem: key => removed.push(key) })

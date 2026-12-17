@@ -1,8 +1,7 @@
-import { Avatar, Button, ConfigProvider, Dropdown, Spin, Tooltip } from 'antd'
+import { Avatar, Button, ConfigProvider, Dropdown, Tooltip } from 'antd'
 import { DownOutlined, LoginOutlined } from '@ant-design/icons'
 import { Outlet, useHref, useLocation, useNavigate } from 'react-router-dom'
-import MenuTree from '../ui/MenuTree.jsx'
-import SidebarShell from '../ui/SidebarShell.jsx'
+import SidebarMenu from '../ui/SidebarMenu.jsx'
 import {antdTheme} from '../ui/tokens'
 
 // 宿主传的 theme 与基座认知主题合并：token 深合并、component 按组件整体替换
@@ -136,11 +135,13 @@ export function AppLayout({
                 </div>
             </header>
             <div className="zfc-app-body" style={{ display: 'flex', flex: 1, minHeight: 0, minWidth: 0 }}>
-                <SidebarShell width={260} storageKey={`zfc-sidebar:${appShort}`}>
-                    {loading ? (
-                        <div role="status" aria-label="正在加载菜单" style={{ padding: 16, textAlign: 'center' }}><Spin size="small" /></div>
-                    ) : <MenuTree topItems={topItems} groups={groups} />}
-                </SidebarShell>
+                <SidebarMenu
+                    width={260}
+                    storageKey={`zfc-sidebar:${appShort}`}
+                    loading={loading}
+                    topItems={topItems}
+                    groups={groups}
+                />
                 <main className="zfc-app-main" style={{ flex: 1, minWidth: 0, minHeight: 0, overflow: 'auto', padding: '0 24px' }}>
                     <Outlet />
                 </main>

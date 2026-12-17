@@ -2,7 +2,7 @@
 
 > z-opc-foundation 全仓共享前端基座 —— lead 008《前端开发规范》§1-§16 的唯一承载仓。
 
-工作区内 **46** 个 `*-suit` 工程通过同一份 AppLayout / LoginPage 获得一致的
+工作区内 **60** 个 `*-suit` 工程通过同一份 AppLayout / LoginPage 获得一致的
 左菜单架子、登录流程与右上角用户组件；**40** 个 `*-component` 工程声明依赖本包
 （其中 **39** 个在源码里真的 import）。
 消费方更新依赖或使用工作区源码别名后，才能获得本仓的最新改动。
@@ -15,7 +15,7 @@
 |------|-----|
 | 仓 | `z-opc-foundation/z-frontend-common`（本仓） |
 | npm 包 | `@yuku123/z-frontend-common`（scope 沿用 yuku123，与 0.1.x/0.2.x 旧线连续） |
-| 当前版本 | `1.7.0`（`package.json` 现读） —— 1.0 语义：§1-§16 规范化起点；1.1.x 在其上追加扁平 ui 组件桶；1.2.0 追加 `./code` 代码编辑器子路径（ZCodeEditor + 自研 g4 语法桥）；1.3.0 追加 §17 统一侧栏件（MenuTree + SidebarShell）；1.3.1 给 SidebarShell 补纯文字 title 槽；1.4.0 追加 §17 对话过程时间线件（ProcessTimeline）；1.5.0 追加 §26「认知范式」块级结构件（`./blocks` 子路径 + `./blocks.css`）；1.6.0 把 design token 整体换成认知范本 token 集（主色 #0052d9 / 圆角阶梯 / 页面级零阴影），并由 `AppLayout` 直接把该主题注入 antd；1.6.1 补齐浮层/输入圆角、贴边主区与无卡片空态；1.7.0 给 SidebarShell 补右缘拖拽调宽（所有用本壳的菜单树都能拖，双击回默认宽度）。0.1.x 是 pre-§16 形态；0.2.x 内嵌 react-dom 已废弃 |
+| 当前版本 | `1.8.0`（`package.json` 现读） —— 1.0 语义：§1-§16 规范化起点；1.1.x 在其上追加扁平 ui 组件桶；1.2.0 追加 `./code` 代码编辑器子路径（ZCodeEditor + 自研 g4 语法桥）；1.3.0 追加 §17 统一侧栏件（MenuTree + SidebarShell）；1.3.1 给 SidebarShell 补纯文字 title 槽；1.4.0 追加 §17 对话过程时间线件（ProcessTimeline）；1.5.0 追加 §26「认知范式」块级结构件（`./blocks` 子路径 + `./blocks.css`）；1.6.0 把 design token 整体换成认知范本 token 集（主色 #0052d9 / 圆角阶梯 / 页面级零阴影），并由 `AppLayout` 直接把该主题注入 antd；1.6.1 补齐浮层/输入圆角、贴边主区与无卡片空态；1.7.0 给 SidebarShell 补右缘拖拽调宽（所有用本壳的菜单树都能拖，双击回默认宽度）；1.8.0 追加 §17 侧栏统一装配件 `SidebarMenu`（SidebarShell+MenuTree+notice/footer 槽一件装齐，AppLayout 与各工作台面共用）。0.1.x 是 pre-§16 形态；0.2.x 内嵌 react-dom 已废弃 |
 | 技术栈 | React 19 + antd 6 + react-router-dom 7 + Vite 6（lead 005 §3.0 版本线单一尺子） |
 | 产物 | ESM **5 入口**（`formats: ['es']`）：`dist/index.js`（主桶）+ `dist/ui.js`（扁平 ui 桶）+ `dist/ui-echarts.js`（`ui/echarts` 子路径）+ `dist/code.js`（`./code` 代码编辑器子路径，CodeMirror 6 + 自研 g4 语法桥全量打入）+ `dist/blocks.js`（`./blocks` 块级结构件子路径） |
 | 打包策略 | external 精确 **9** 个包 + **1** 条前缀规则（`echarts/*`）：react / react-dom / react-dom/client / react/jsx-runtime / react-router-dom / antd / @ant-design/icons / axios / echarts |
@@ -34,12 +34,13 @@
 | `request` / `authRequest` | 预建实例（`createRequest()` 双份，0.1.1 契约） |
 | `setupInterceptors` | 拦截器装配（Bearer token 注入 + 401 清凭跳登录 + 响应解包） |
 | `unwrapResponse` | **新增显式导出**：`{code, data}` 包装解包 / 裸数据透传（z-opc Spring MVC 统一返回体兼容） |
-| `ui` 扁平桶（`export *`） | **1.1.x 追加**：19 个 UI 组件文件导出 **22** 个具名（`TableToolbar` 同时导出 `RefreshButton`；`useListFilter` 同时导出纯函数 `filterRows`）+ **10** 个 design token（`brand` / `palette` / `neutral` / `radius` / `shadow` / `lift` / `space` / `fontSize` / `cssVars` / `antdTheme`）= **32** 个具名导出 |
+| `ui` 扁平桶（`export *`） | **1.1.x 追加**：20 个 UI 组件文件导出 **23** 个具名（`TableToolbar` 同时导出 `RefreshButton`；`useListFilter` 同时导出纯函数 `filterRows`）+ **10** 个 design token（`brand` / `palette` / `neutral` / `radius` / `shadow` / `lift` / `space` / `fontSize` / `cssVars` / `antdTheme`）= **33** 个具名导出 |
 | `EChartsChart` | 走子路径 `@yuku123/z-frontend-common/ui/echarts`（不进扁平桶：让不画图的域解析 `echarts/core` 会构建失败） |
 | `blocks`（1.5.0，走子路径 `@yuku123/z-frontend-common/blocks`） | **认知范式**块级结构件（lead 008 §26，范本源 = z-cognition-portal 的 `doc/ui-style-guide.md` + `src/styles/global.css`）：`Panel` / `PanelHead` / `PanelTitle` / `PanelHint` / `PanelActions` / `PanelBody` / `PanelFoot` / `BlockRow` / `Bleed` / `SplitLayout` + `clampSplitWidth`。三条核心口径 = **贴边**（`Bleed` 反向外扩一个 `--zfc-page-x`）/ **共边**（`BlockRow` 零间隙 + 后块叠 1px、直角无阴影）/ **页面级零阴影**（阴影只属浮层）。样式在 `@yuku123/z-frontend-common/blocks.css`（宿主入口 import 一次），`:root` 里是**认知范本 token 集**（`--zfc-primary` #0052d9 / `--zfc-line` #e2e4e8 / `--zfc-radius-sm` 8px / `--zfc-surface-2` #f3f3f3 …），域仓覆写同名 `--zfc-*` 即可换肤 |
 | `cssVars`（1.6.0，ui 桶导出） | design token 的 **CSS 镜像**：`{'--zfc-primary': '#0052d9', …}`，与 `blocks.css` 的 `:root` 一一对应（`test/tokens.test.mjs` 双向比对，两份真源不许漂移），供需要把 token 值写进 JS 侧计算的域仓使用 |
 | `mergeTheme`（1.6.0，顶层导出） | 宿主把自己的 antd 主题并进基座认知主题：`mergeTheme(override)` —— token 深合并、component 按组件整体替换；`AppLayout` 的 `theme` prop 走的就是它 |
 | `ProcessTimeline`（1.4.0） | **对话过程时间线**（Codex 风格，2026-11-24 CEO 截图范本）：`{groups: [{key, label, status?, defaultOpen?, steps: [{key, label, status?, badge?, preview?, detail?, detailOpen?}]}]}`。组头 = 圆角方块 chevron + 灰字标签；展开后是竖线轨道上的步骤链（`✓` 完成 / `○` 进行中 / `✗` 失败）+ 参数徽章 + 流式预览 + 可折叠详情面板。组件只管长相，业务语义（什么归哪组）由宿主解析 |
+| `SidebarMenu`（1.8.0，ui 桶导出） | **工作台左侧栏统一装配**（lead 008 §17，2026-12-17 CEO：「这种菜单就是一个规范」）：`{topItems, groups, defaultCollapsed, loading, notice, footer, title, width, minWidth, maxWidth, storageKey, defaultCollapsedSidebar}`。一次装齐 `SidebarShell`（灰底壳 + 折叠把手 + 右缘拖拽调宽）+ `MenuTree`（两段式菜单树）+ 顶部 `notice` 槽 + 贴底 `footer` 槽；`AppLayout` 与各工作台面都用这一件，不再手写三件套。|
 | `ZCodeEditor`（1.2.0，走子路径 `@yuku123/z-frontend-common/code`） | 代码编辑器（CodeMirror 6 壳 + 语言注册表 + 自研 ANTLR(g4) 桥）：`{value, onChange, language, height, readOnly, placeholder, dark}` 受控组件；内置 sql/json/xml/yaml/java/javascript/groovy/lua/shell/properties/toml 与 **sql-antlr / json-antlr**（自研 g4 生成物：SQL 词法高亮 + JSON 全量语法探测）；`registerLanguage` / `getLanguage` / `DSL_TYPE_LANGUAGE` / `antlrHighlight` / `antlrLinter` 同路径导出。codemirror 全家 + antlr4 全量打进本子路径产物，不进扁平桶 |
 | `default`（桶） | `{AppLayout, StatusTag, defaultStatusMap, LoginPage, ErrorBoundary, request, authRequest, createRequest}` —— 0.1.1 形状原样，**8** 个成员 |
 
@@ -83,6 +84,7 @@ const MOCK_AUTH = { username: 'admin', password: '123456', user: { name: 'admin'
 
 ## 历史
 
+- `1.8.0`：新增 **`SidebarMenu`** —— 把 §17 侧栏「壳 + 树 + 提示槽 + 底部账号槽」收成一个通用件（2026-12-17 CEO：「这种菜单是一个规范，写入 frontend 那个组件仓库，所有 repo 的 suit 都用这个组件」）。`AppLayout`（46→60 个 suit 共用）与 z-team 的 7 个工作台面（生活/培训/认知/系统/运维/开发/产研）全部改走这一件，不再各面手写 `SidebarShell + MenuTree + SidebarAccountFooter` 三件套。
 - `1.7.0`：`SidebarShell` 补**右缘拖拽调宽** —— 整条右缘都是 `col-resize` 把手（按住左右拖动改宽度，hover 出现主色指示线），双击恢复传入的默认宽度；宽度按 `storageKey` 持久化（键 = `storageKey + '__w'`），拖拽过程直写 DOM 不触发 React 重渲染。⇒ 所有用本壳的菜单树（生活/培训/认知/系统/运维/开发/产研）自动获得同一手感，不必每个面各写一套拖拽实现
 - `1.2.0`：新增 `./code` 代码编辑器子路径 —— `ZCodeEditor`（CodeMirror 6 壳）+ 语言注册表 + `defineAntlrLanguage` 式自研 g4 桥（antlr.js：ANTLR4 JavaScript target 生成物直接驱动「token 流高亮」与「parser 语法探测」，不依赖 Monarch/Lezer）。首批自研语法来自 z-util：SQLLexer（z-util-expr-sql，注释改 HIDDEN 通道的包内副本，grammars/ 留源）出 sql-antlr；JsonLexer+JsonParser（z-util-parser-json）出 json-antlr 全量语法探测。codemirror 全家 + antlr4 为本包 dependencies、全量打入本子路径产物，消费方零额外声明
 - `0.1.0 – 0.1.6`：早期形态（pre-§16），源码曾位于 `yuku123/z-opc` 仓的 `z-frontend-common/` 子目录
