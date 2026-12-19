@@ -2,9 +2,9 @@
 
 > z-opc-foundation 全仓共享前端基座 —— lead 008《前端开发规范》§1-§16 的唯一承载仓。
 
-工作区内 **60** 个 `*-suit` 工程通过同一份 AppLayout / LoginPage 获得一致的
-左菜单架子、登录流程与右上角用户组件；**55** 个 `*-component` 工程声明依赖本包
-（其中 **54** 个在源码里真的 import）。
+工作区内 **64** 个 `*-suit` 工程通过同一份 AppLayout / LoginPage 获得一致的
+左菜单架子、登录流程与右上角用户组件；**58** 个 `*-component` 工程声明依赖本包
+（其中 **57** 个在源码里真的 import）。
 消费方更新依赖或使用工作区源码别名后，才能获得本仓的最新改动。
 
 ---
@@ -15,7 +15,7 @@
 |------|-----|
 | 仓 | `z-opc-foundation/z-frontend-common`（本仓） |
 | npm 包 | `@yuku123/z-frontend-common`（scope 沿用 yuku123，与 0.1.x/0.2.x 旧线连续） |
-| 当前版本 | `1.9.0`（`package.json` 现读） —— 1.0 语义：§1-§16 规范化起点；1.1.x 在其上追加扁平 ui 组件桶；1.2.0 追加 `./code` 代码编辑器子路径（ZCodeEditor + 自研 g4 语法桥）；1.3.0 追加 §17 统一侧栏件（MenuTree + SidebarShell）；1.3.1 给 SidebarShell 补纯文字 title 槽；1.4.0 追加 §17 对话过程时间线件（ProcessTimeline）；1.5.0 追加 §26「认知范式」块级结构件（`./blocks` 子路径 + `./blocks.css`）；1.6.0 把 design token 整体换成认知范本 token 集（主色 #0052d9 / 圆角阶梯 / 页面级零阴影），并由 `AppLayout` 直接把该主题注入 antd；1.6.1 补齐浮层/输入圆角、贴边主区与无卡片空态；1.7.0 给 SidebarShell 补右缘拖拽调宽（所有用本壳的菜单树都能拖，双击回默认宽度）；1.8.0 追加 §17 侧栏统一装配件 `SidebarMenu`（SidebarShell+MenuTree+notice/footer 槽一件装齐，AppLayout 与各工作台面共用）；1.9.0 移除 `ui/echarts` 子路径与 `EChartsChart`（迁至 `@yuku123/z-frontend-chart/echarts`），externals 去掉 `echarts`。0.1.x 是 pre-§16 形态；0.2.x 内嵌 react-dom 已废弃 |
+| 当前版本 | `1.9.1`（`package.json` 现读） —— 1.9.1 `unwrapResponse` 兼容 `success===false` 判定并剥掉旧信封「处理失败|」错误前缀，补齐 `test/request.test.mjs`；1.0 语义：§1-§16 规范化起点；1.1.x 在其上追加扁平 ui 组件桶；1.2.0 追加 `./code` 代码编辑器子路径（ZCodeEditor + 自研 g4 语法桥）；1.3.0 追加 §17 统一侧栏件（MenuTree + SidebarShell）；1.3.1 给 SidebarShell 补纯文字 title 槽；1.4.0 追加 §17 对话过程时间线件（ProcessTimeline）；1.5.0 追加 §26「认知范式」块级结构件（`./blocks` 子路径 + `./blocks.css`）；1.6.0 把 design token 整体换成认知范本 token 集（主色 #0052d9 / 圆角阶梯 / 页面级零阴影），并由 `AppLayout` 直接把该主题注入 antd；1.6.1 补齐浮层/输入圆角、贴边主区与无卡片空态；1.7.0 给 SidebarShell 补右缘拖拽调宽（所有用本壳的菜单树都能拖，双击回默认宽度）；1.8.0 追加 §17 侧栏统一装配件 `SidebarMenu`（SidebarShell+MenuTree+notice/footer 槽一件装齐，AppLayout 与各工作台面共用）；1.9.0 移除 `ui/echarts` 子路径与 `EChartsChart`（迁至 `@yuku123/z-frontend-chart/echarts`），externals 去掉 `echarts`。0.1.x 是 pre-§16 形态；0.2.x 内嵌 react-dom 已废弃 |
 | 技术栈 | React 19 + antd 6 + react-router-dom 7 + Vite 6（lead 005 §3.0 版本线单一尺子） |
 | 产物 | ESM **4 入口**（`formats: ['es']`）：`dist/index.js`（主桶）+ `dist/ui.js`（扁平 ui 桶）+ `dist/code.js`（`./code` 代码编辑器子路径，CodeMirror 6 + 自研 g4 语法桥全量打入）+ `dist/blocks.js`（`./blocks` 块级结构件子路径）。图表封装 `EChartsChart` 已于 1.9.0 迁出本包（归 `@yuku123/z-frontend-chart/echarts`） |
 | 打包策略 | external 精确 **8** 个包 + **0** 条前缀规则：react / react-dom / react-dom/client / react/jsx-runtime / react-router-dom / antd / @ant-design/icons / axios（不再有 echarts） |
@@ -30,10 +30,10 @@
 | `EmptyState` | **已实装**：`src/components/ui/EmptyState.jsx`（44×44 触控目标、默认标题「暂无数据」、可选 action 按钮），由扁平 ui 桶导出 |
 | `StatusTag` / `defaultStatusMap` | 0.1.1 契约原样保留 |
 | `ErrorBoundary` | 0.1.1 契约原样保留（antd Result 形态重绘） |
-| `createRequest(options)` | axios 实例工厂：`{baseURL='/api', timeout=10000, tokenKey='token', userInfoKey='userInfo', unauthorizedRedirect='/login'}`；55 个 `*-component` 工程声明依赖本包 |
+| `createRequest(options)` | axios 实例工厂：`{baseURL='/api', timeout=10000, tokenKey='token', userInfoKey='userInfo', unauthorizedRedirect='/login'}`；58 个 `*-component` 工程声明依赖本包 |
 | `request` / `authRequest` | 预建实例（`createRequest()` 双份，0.1.1 契约） |
 | `setupInterceptors` | 拦截器装配（Bearer token 注入 + 401 清凭跳登录 + 响应解包） |
-| `unwrapResponse` | **新增显式导出**：`{code, data}` 包装解包 / 裸数据透传（z-opc Spring MVC 统一返回体兼容） |
+| `unwrapResponse` | **新增显式导出**：`{code, data}` 包装解包 / 裸数据透传（z-opc Spring MVC 统一返回体兼容）；`code !== 200` 或 `success === false` 一律拒绝，错误文案剥掉旧版 `处理失败|` 前缀 |
 | `ui` 扁平桶（`export *`） | **1.1.x 追加**：20 个 UI 组件文件导出 **23** 个具名（`TableToolbar` 同时导出 `RefreshButton`；`useListFilter` 同时导出纯函数 `filterRows`）+ **10** 个 design token（`brand` / `palette` / `neutral` / `radius` / `shadow` / `lift` / `space` / `fontSize` / `cssVars` / `antdTheme`）= **33** 个具名导出 |
 | `EChartsChart`（1.9.0 迁出） | 已迁至独立图表包 `@yuku123/z-frontend-chart/echarts`（`EChartsChart` / `ChartWidget` / `useChart`）；本包不再提供 `ui/echarts` 子路径，也不再依赖 echarts |
 | `blocks`（1.5.0，走子路径 `@yuku123/z-frontend-common/blocks`） | **认知范式**块级结构件（lead 008 §26，范本源 = z-cognition-portal 的 `doc/ui-style-guide.md` + `src/styles/global.css`）：`Panel` / `PanelHead` / `PanelTitle` / `PanelHint` / `PanelActions` / `PanelBody` / `PanelFoot` / `BlockRow` / `Bleed` / `SplitLayout` + `clampSplitWidth`。三条核心口径 = **贴边**（`Bleed` 反向外扩一个 `--zfc-page-x`）/ **共边**（`BlockRow` 零间隙 + 后块叠 1px、直角无阴影）/ **页面级零阴影**（阴影只属浮层）。样式在 `@yuku123/z-frontend-common/blocks.css`（宿主入口 import 一次），`:root` 里是**认知范本 token 集**（`--zfc-primary` #0052d9 / `--zfc-line` #e2e4e8 / `--zfc-radius-sm` 8px / `--zfc-surface-2` #f3f3f3 …），域仓覆写同名 `--zfc-*` 即可换肤 |
@@ -84,6 +84,7 @@ const MOCK_AUTH = { username: 'admin', password: '123456', user: { name: 'admin'
 
 ## 历史
 
+- `1.9.1`：`unwrapResponse` 失败判定补 `success === false`（code 仍为 200 的业务失败不再被误当成功），错误消息剥掉 z-util 旧 `Result.fail(String)` 遗留的 `处理失败|` 前缀，上层直接拿干净文案；新增 `test/request.test.mjs`（7 例）。同步工作区消费面实测数（64 suit / 58 component 声明 / 57 真 import）。
 - `1.8.0`：新增 **`SidebarMenu`** —— 把 §17 侧栏「壳 + 树 + 提示槽 + 底部账号槽」收成一个通用件（2026-12-17 CEO：「这种菜单是一个规范，写入 frontend 那个组件仓库，所有 repo 的 suit 都用这个组件」）。`AppLayout`（46→60 个 suit 共用）与 z-team 的 7 个工作台面（生活/培训/认知/系统/运维/开发/产研）全部改走这一件，不再各面手写 `SidebarShell + MenuTree + SidebarAccountFooter` 三件套。
 - `1.7.0`：`SidebarShell` 补**右缘拖拽调宽** —— 整条右缘都是 `col-resize` 把手（按住左右拖动改宽度，hover 出现主色指示线），双击恢复传入的默认宽度；宽度按 `storageKey` 持久化（键 = `storageKey + '__w'`），拖拽过程直写 DOM 不触发 React 重渲染。⇒ 所有用本壳的菜单树（生活/培训/认知/系统/运维/开发/产研）自动获得同一手感，不必每个面各写一套拖拽实现
 - `1.2.0`：新增 `./code` 代码编辑器子路径 —— `ZCodeEditor`（CodeMirror 6 壳）+ 语言注册表 + `defineAntlrLanguage` 式自研 g4 桥（antlr.js：ANTLR4 JavaScript target 生成物直接驱动「token 流高亮」与「parser 语法探测」，不依赖 Monarch/Lezer）。首批自研语法来自 z-util：SQLLexer（z-util-expr-sql，注释改 HIDDEN 通道的包内副本，grammars/ 留源）出 sql-antlr；JsonLexer+JsonParser（z-util-parser-json）出 json-antlr 全量语法探测。codemirror 全家 + antlr4 为本包 dependencies、全量打入本子路径产物，消费方零额外声明
