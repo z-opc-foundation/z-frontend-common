@@ -53,3 +53,19 @@ test('裸数据没有 code+data 双键时原样透传', () => {
     assert.equal(unwrapResponse('plain'), 'plain');
     assert.equal(unwrapResponse(null), null);
 });
+
+test('String code 信封（z-boot-web-starter Result）："0" / "200" 视为成功并返回 data', () => {
+    assert.deepEqual(unwrapResponse({ success: true, code: '0', message: 'success', data: { id: 7 } }), { id: 7 });
+    assert.equal(unwrapResponse({ code: '200', data: 'ok' }), 'ok');
+});
+
+test('String code 信封失败：success=false 或非成功码拒绝并带原样 message', async () => {
+    await assert.rejects(
+        () => Promise.resolve(unwrapResponse({ success: false, code: '500', message: '系统繁忙', data: null })),
+        (err) => err instanceof Error && err.message === '系统繁忙',
+    );
+    await assert.rejects(
+        () => Promise.resolve(unwrapResponse({ success: false, code: '0', message: '业务校验失败', data: null })),
+        (err) => err instanceof Error && err.message === '业务校验失败',
+    );
+});

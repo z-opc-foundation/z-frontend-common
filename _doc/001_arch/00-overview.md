@@ -57,7 +57,7 @@ props：`menuItems`（默认 `[]`）、`appTitle`（默认 `One Company`）、`a
 
 ### 3.4 请求层 `src/services/request.js`
 
-- `unwrapResponse(body)`：`{code, data}` 双键命中时按包装解（`code !== 200` 则 `Promise.reject(new Error(body.message))`，否则返回 `body.data`）；裸数据原样透传。
+- `unwrapResponse(body)`：`{code, data}` 双键命中时按包装解（成功码集合 `200` / `'200'` / `'0'`；`success === false` 或不在集合则 `Promise.reject(new Error(normalizeErrorMessage(body.message)))`，否则返回 `body.data`）；裸数据原样透传。错误文案剥掉旧版 `处理失败|` 前缀。
 - `setupInterceptors(instance, options)`：请求拦截从 `localStorage[tokenKey]` 注入 `Authorization: Bearer <token>`；响应拦截在 401 时清掉 token 与 userInfo 并跳 `unauthorizedRedirect`，403 / 500 分别 `console.error`。
 - `createRequest(options)`：axios 实例工厂，默认 `baseURL='/api'`、`timeout=10000`、`tokenKey='token'`、`userInfoKey='userInfo'`、`unauthorizedRedirect='/login'`。
 - `request` / `authRequest`：工厂预建的两个实例。

@@ -4,6 +4,9 @@ import { message } from 'antd'
 /** 旧版后端 Result.fail(String) 铁打的消息前缀（z-util BaseStatusCode.FAIL「处理失败」+ 竖线拼接）。 */
 const LEGACY_ERROR_PREFIX = '处理失败|'
 
+/** 成功码集合：z-util Result 用数字 200；z-boot-web-starter 的 String code 信封用 "0"（"200" 也认）。 */
+const SUCCESS_CODES = new Set([200, '200', '0'])
+
 /** 剥掉旧信封遗留的前缀，让上层只拿到真正的错误文案（如「月份格式应为 yyyy-MM」）。 */
 function normalizeErrorMessage(message) {
     if (typeof message !== 'string') return message
@@ -15,12 +18,13 @@ function normalizeErrorMessage(message) {
 /**
  * 统一响应解包：z-opc 后端走 {code, data, message, success} 包装（Spring MVC 统一返回体），
  * 独立 standalone 后端可能返回裸数据。有 code+data 双键就按包装解，否则原样透传。
- * 失败判定：code !== 200 或 success === false；错误消息剥掉历史 `处理失败|` 前缀。
+ * 失败判定：success === false 或 code 不在成功码集合（200 / '200' / '0' —— 兼容 z-util 数字码与
+ * z-boot-web-starter String code 信封）；错误消息剥掉历史 `处理失败|` 前缀。
  * （z-vector standalone 实测坑：不解包全站拿 undefined —— 见 z-vector 仓 2026-10-11 修痕。）
  */
 export function unwrapResponse(body) {
     if (body && typeof body === 'object' && 'code' in body && 'data' in body) {
-        const failed = body.success === false || body.code !== 200
+        const failed = body.success === false || !SUCCESS_CODES.has(body.code)
         return failed
             ? Promise.reject(new Error(normalizeErrorMessage(body.message) || '请求失败'))
             : body.data
