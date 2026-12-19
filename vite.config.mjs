@@ -18,7 +18,6 @@ export default defineConfig({
             entry: {
                 'index': path.resolve(__dirname, 'src/index.js'),
                 'ui': path.resolve(__dirname, 'src/components/ui/index.js'),
-                'ui-echarts': path.resolve(__dirname, 'src/components/ui/echarts.js'),
                 'code': path.resolve(__dirname, 'src/components/code/index.js'),
                 'blocks': path.resolve(__dirname, 'src/components/ui/blocks.jsx'),
             },
@@ -28,8 +27,6 @@ export default defineConfig({
         emptyOutDir: false,
         sourcemap: false,
         rollupOptions: {
-            // echarts 用的是深层子路径 (echarts/core, echarts/charts, echarts/components,
-            // echarts/renderers), 字符串数组匹配不到前缀, 必须用函数式判定。
             external: (id) =>
                 id === 'react' ||
                 id === 'react-dom' ||
@@ -38,9 +35,7 @@ export default defineConfig({
                 id === 'react-router-dom' ||
                 id === 'antd' ||
                 id === '@ant-design/icons' ||
-                id === 'axios' ||
-                id === 'echarts' ||
-                id.startsWith('echarts/'),
+                id === 'axios',
         },
     },
 });

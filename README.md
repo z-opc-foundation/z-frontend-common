@@ -3,8 +3,8 @@
 > z-opc-foundation 全仓共享前端基座 —— lead 008《前端开发规范》§1-§16 的唯一承载仓。
 
 工作区内 **60** 个 `*-suit` 工程通过同一份 AppLayout / LoginPage 获得一致的
-左菜单架子、登录流程与右上角用户组件；**40** 个 `*-component` 工程声明依赖本包
-（其中 **39** 个在源码里真的 import）。
+左菜单架子、登录流程与右上角用户组件；**55** 个 `*-component` 工程声明依赖本包
+（其中 **54** 个在源码里真的 import）。
 消费方更新依赖或使用工作区源码别名后，才能获得本仓的最新改动。
 
 ---
@@ -15,10 +15,10 @@
 |------|-----|
 | 仓 | `z-opc-foundation/z-frontend-common`（本仓） |
 | npm 包 | `@yuku123/z-frontend-common`（scope 沿用 yuku123，与 0.1.x/0.2.x 旧线连续） |
-| 当前版本 | `1.8.0`（`package.json` 现读） —— 1.0 语义：§1-§16 规范化起点；1.1.x 在其上追加扁平 ui 组件桶；1.2.0 追加 `./code` 代码编辑器子路径（ZCodeEditor + 自研 g4 语法桥）；1.3.0 追加 §17 统一侧栏件（MenuTree + SidebarShell）；1.3.1 给 SidebarShell 补纯文字 title 槽；1.4.0 追加 §17 对话过程时间线件（ProcessTimeline）；1.5.0 追加 §26「认知范式」块级结构件（`./blocks` 子路径 + `./blocks.css`）；1.6.0 把 design token 整体换成认知范本 token 集（主色 #0052d9 / 圆角阶梯 / 页面级零阴影），并由 `AppLayout` 直接把该主题注入 antd；1.6.1 补齐浮层/输入圆角、贴边主区与无卡片空态；1.7.0 给 SidebarShell 补右缘拖拽调宽（所有用本壳的菜单树都能拖，双击回默认宽度）；1.8.0 追加 §17 侧栏统一装配件 `SidebarMenu`（SidebarShell+MenuTree+notice/footer 槽一件装齐，AppLayout 与各工作台面共用）。0.1.x 是 pre-§16 形态；0.2.x 内嵌 react-dom 已废弃 |
+| 当前版本 | `1.9.0`（`package.json` 现读） —— 1.0 语义：§1-§16 规范化起点；1.1.x 在其上追加扁平 ui 组件桶；1.2.0 追加 `./code` 代码编辑器子路径（ZCodeEditor + 自研 g4 语法桥）；1.3.0 追加 §17 统一侧栏件（MenuTree + SidebarShell）；1.3.1 给 SidebarShell 补纯文字 title 槽；1.4.0 追加 §17 对话过程时间线件（ProcessTimeline）；1.5.0 追加 §26「认知范式」块级结构件（`./blocks` 子路径 + `./blocks.css`）；1.6.0 把 design token 整体换成认知范本 token 集（主色 #0052d9 / 圆角阶梯 / 页面级零阴影），并由 `AppLayout` 直接把该主题注入 antd；1.6.1 补齐浮层/输入圆角、贴边主区与无卡片空态；1.7.0 给 SidebarShell 补右缘拖拽调宽（所有用本壳的菜单树都能拖，双击回默认宽度）；1.8.0 追加 §17 侧栏统一装配件 `SidebarMenu`（SidebarShell+MenuTree+notice/footer 槽一件装齐，AppLayout 与各工作台面共用）；1.9.0 移除 `ui/echarts` 子路径与 `EChartsChart`（迁至 `@yuku123/z-frontend-chart/echarts`），externals 去掉 `echarts`。0.1.x 是 pre-§16 形态；0.2.x 内嵌 react-dom 已废弃 |
 | 技术栈 | React 19 + antd 6 + react-router-dom 7 + Vite 6（lead 005 §3.0 版本线单一尺子） |
-| 产物 | ESM **5 入口**（`formats: ['es']`）：`dist/index.js`（主桶）+ `dist/ui.js`（扁平 ui 桶）+ `dist/ui-echarts.js`（`ui/echarts` 子路径）+ `dist/code.js`（`./code` 代码编辑器子路径，CodeMirror 6 + 自研 g4 语法桥全量打入）+ `dist/blocks.js`（`./blocks` 块级结构件子路径） |
-| 打包策略 | external 精确 **9** 个包 + **1** 条前缀规则（`echarts/*`）：react / react-dom / react-dom/client / react/jsx-runtime / react-router-dom / antd / @ant-design/icons / axios / echarts |
+| 产物 | ESM **4 入口**（`formats: ['es']`）：`dist/index.js`（主桶）+ `dist/ui.js`（扁平 ui 桶）+ `dist/code.js`（`./code` 代码编辑器子路径，CodeMirror 6 + 自研 g4 语法桥全量打入）+ `dist/blocks.js`（`./blocks` 块级结构件子路径）。图表封装 `EChartsChart` 已于 1.9.0 迁出本包（归 `@yuku123/z-frontend-chart/echarts`） |
+| 打包策略 | external 精确 **8** 个包 + **0** 条前缀规则：react / react-dom / react-dom/client / react/jsx-runtime / react-router-dom / antd / @ant-design/icons / axios（不再有 echarts） |
 | axios | 声明在 `dependencies`（由消费方安装，`_shared/` vendoring 时期的决策保留：避免消费方从无 node_modules 的目录解析 axios）；bundle 侧 external，不打进产物 |
 
 ## 对外 API（0.1.1 契约完全兼容 + 两处升级 + 一处新增；1.1.x 追加扁平 ui 桶）
@@ -30,12 +30,12 @@
 | `EmptyState` | **已实装**：`src/components/ui/EmptyState.jsx`（44×44 触控目标、默认标题「暂无数据」、可选 action 按钮），由扁平 ui 桶导出 |
 | `StatusTag` / `defaultStatusMap` | 0.1.1 契约原样保留 |
 | `ErrorBoundary` | 0.1.1 契约原样保留（antd Result 形态重绘） |
-| `createRequest(options)` | axios 实例工厂：`{baseURL='/api', timeout=10000, tokenKey='token', userInfoKey='userInfo', unauthorizedRedirect='/login'}`；40 个 `*-component` 工程声明依赖本包 |
+| `createRequest(options)` | axios 实例工厂：`{baseURL='/api', timeout=10000, tokenKey='token', userInfoKey='userInfo', unauthorizedRedirect='/login'}`；55 个 `*-component` 工程声明依赖本包 |
 | `request` / `authRequest` | 预建实例（`createRequest()` 双份，0.1.1 契约） |
 | `setupInterceptors` | 拦截器装配（Bearer token 注入 + 401 清凭跳登录 + 响应解包） |
 | `unwrapResponse` | **新增显式导出**：`{code, data}` 包装解包 / 裸数据透传（z-opc Spring MVC 统一返回体兼容） |
 | `ui` 扁平桶（`export *`） | **1.1.x 追加**：20 个 UI 组件文件导出 **23** 个具名（`TableToolbar` 同时导出 `RefreshButton`；`useListFilter` 同时导出纯函数 `filterRows`）+ **10** 个 design token（`brand` / `palette` / `neutral` / `radius` / `shadow` / `lift` / `space` / `fontSize` / `cssVars` / `antdTheme`）= **33** 个具名导出 |
-| `EChartsChart` | 走子路径 `@yuku123/z-frontend-common/ui/echarts`（不进扁平桶：让不画图的域解析 `echarts/core` 会构建失败） |
+| `EChartsChart`（1.9.0 迁出） | 已迁至独立图表包 `@yuku123/z-frontend-chart/echarts`（`EChartsChart` / `ChartWidget` / `useChart`）；本包不再提供 `ui/echarts` 子路径，也不再依赖 echarts |
 | `blocks`（1.5.0，走子路径 `@yuku123/z-frontend-common/blocks`） | **认知范式**块级结构件（lead 008 §26，范本源 = z-cognition-portal 的 `doc/ui-style-guide.md` + `src/styles/global.css`）：`Panel` / `PanelHead` / `PanelTitle` / `PanelHint` / `PanelActions` / `PanelBody` / `PanelFoot` / `BlockRow` / `Bleed` / `SplitLayout` + `clampSplitWidth`。三条核心口径 = **贴边**（`Bleed` 反向外扩一个 `--zfc-page-x`）/ **共边**（`BlockRow` 零间隙 + 后块叠 1px、直角无阴影）/ **页面级零阴影**（阴影只属浮层）。样式在 `@yuku123/z-frontend-common/blocks.css`（宿主入口 import 一次），`:root` 里是**认知范本 token 集**（`--zfc-primary` #0052d9 / `--zfc-line` #e2e4e8 / `--zfc-radius-sm` 8px / `--zfc-surface-2` #f3f3f3 …），域仓覆写同名 `--zfc-*` 即可换肤 |
 | `cssVars`（1.6.0，ui 桶导出） | design token 的 **CSS 镜像**：`{'--zfc-primary': '#0052d9', …}`，与 `blocks.css` 的 `:root` 一一对应（`test/tokens.test.mjs` 双向比对，两份真源不许漂移），供需要把 token 值写进 JS 侧计算的域仓使用 |
 | `mergeTheme`（1.6.0，顶层导出） | 宿主把自己的 antd 主题并进基座认知主题：`mergeTheme(override)` —— token 深合并、component 按组件整体替换；`AppLayout` 的 `theme` prop 走的就是它 |
@@ -91,7 +91,7 @@ const MOCK_AUTH = { username: 'admin', password: '123456', user: { name: 'admin'
 - `0.2.x`：内嵌 react-dom 的失败尝试线，已废弃
 - 应急过渡：`z-opc-foundation/_shared/z-frontend-common-local/` vendoring（不入 git，1.0.0 发版后退役）
 - `1.0.0`：独立仓首版 —— 源码自 vendoring 迁入，API 契约兼容 0.1.1，AppLayout/LoginPage 升级 §1-§16 规范版
-- `1.1.1`：在 1.0.0 之上追加扁平 ui 组件桶（13 个 UI 组件 + design token）与 `ui/echarts` 子路径
+- `1.1.1`：在 1.0.0 之上追加扁平 ui 组件桶（13 个 UI 组件 + design token）与 `ui/echarts` 子路径（1.9.0 起该子路径已迁出至 `@yuku123/z-frontend-chart/echarts`）
 - `1.1.2`：ui 桶追加 `ComponentDoc`（§7 组件文档页：240px TOC + 正文两栏、滚动联动、锚点跳转、自带零依赖 markdown 引擎，宿主可注册 react-markdown 三件套升级为 GFM + Prism 高亮）
 - `1.1.4`：ui 桶的 `ListTable` 支持 `cardExtra`（Card 动作按钮）与 `searchKeys`（过滤框）**并排**渲染 —— 原实现二选一，会把其中一个静默吞掉（页面同时有「搜索」和「新增」按钮时按钮消失）。
 - `1.1.6`：`PageHeader` 补两件基座该有的事 —— ① **面包屑项支持 `onClick`**（原先只支持 `href`，而有些页面的上一级不是一条路由，是「回到列表 / 关抽屉 / 切筛选条件」这类动作，`href` 表达不了；这条能力原先只活在 z-wf 仓内那份 PageHeader 拷贝里，并进基座后那份拷贝就能删）；② **没有 Router 上下文时不再抛异常**（`useNavigate` 在 Router 外会抛 invariant，PageHeader 之前没有像 `ComponentDoc` 那样先探上下文 ⇒ 单独渲染它时报的是一句与真实病因毫不相干的错）。同版新增 `test/page-header.test.mjs`（6 例，含变异必须真红）。

@@ -9,7 +9,7 @@
  * </ul>
  *
  * <p>重依赖（codemirror 全家 + antlr4）只在本子路径打包，不进扁平桶 ——
- * 不用编辑器的 40 个 suit 零负担（同 ./ui/echarts 的先例）。
+ * 不用编辑器的 40 个 suit 零负担（子路径隔离先例）。
  */
 import { useEffect, useMemo, useRef } from 'react'
 import { EditorState } from '@codemirror/state'

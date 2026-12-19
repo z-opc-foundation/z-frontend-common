@@ -373,7 +373,7 @@ test('尺子的牙口：把 README 的数改错，判定必须判红', () => {
     const mutations = [
         ['当前版本', (s) => s.replace(/当前版本 \| `[0-9.]+`/, '当前版本 | `9.9.9`')],
         ['产物入口数', (s) => s.replace(/ESM \*\*\d+ 入口\*\*/, 'ESM **1 入口**')],
-        ['external 精确包数', (s) => s.replace(/external 精确 \*\*9\*\* 个包/, 'external 精确 **7** 个包')],
+        ['external 精确包数', (s) => s.replace(/external 精确 \*\*\d+\*\* 个包/, 'external 精确 **7** 个包')],
         ['default 桶成员数', (s) => s.replace(/\*\*8\*\* 个成员/, '**6** 个成员')],
         ['createRequest 默认值', (s) => s.replace(/timeout=10000/, 'timeout=30000')],
         // ⚠ 变异目标要跟着 README 的现值走（ui 桶加组件后总数会变）：
@@ -397,7 +397,7 @@ test('尺子的牙口：把 README 的主张删掉，判定必须判红（不许
     const deletions = [
         ['当前版本', (s) => s.replace(/当前版本 \| `[0-9.]+`/, '当前版本 | 待定')],
         ['技术栈 major', (s) => s.replace(/React \d+ \+ antd \d+ \+ react-router-dom \d+ \+ Vite \d+/, '前端技术栈')],
-        ['external 条数', (s) => s.replace(/external 精确 \*\*9\*\* 个包 \+ \*\*1\*\* 条前缀规则/, '全部 external')],
+        ['external 条数', (s) => s.replace(/external 精确 \*\*\d+\*\* 个包 \+ \*\*\d+\*\* 条前缀规则/, '全部 external')],
     ];
     for (const [what, mutate] of deletions) {
         const broken = mutate(real);

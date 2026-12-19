@@ -30,7 +30,6 @@ export {default as SearchInput} from './SearchInput'
 export {default as useListFilter, filterRows} from './useListFilter'
 // ListTable —— §2 强制规则 2/3/4 的成品件（分页 + 过滤 + EmptyState 三件套一次到位）
 export {default as ListTable, DEFAULT_PAGINATION} from './ListTable'
-// EChartsChart 走 ./echarts 子路径: 它是本目录唯一引 echarts 的组件,
 export {default as PageHeader} from './PageHeader'
 export {default as TableToolbar, RefreshButton} from './TableToolbar'
 export {default as StatusBadge} from './StatusBadge'
