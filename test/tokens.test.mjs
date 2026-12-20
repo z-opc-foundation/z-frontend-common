@@ -7,14 +7,15 @@
  *   3. antdTheme = 认知口径（浅色侧栏、8px 圆角、主色下划线页签）
  *   4. JS token 与 CSS token 两份真源不允许漂移（tokens.cssVars ⇄ blocks.css :root）
  *
- * 运行：npm test（= node --test test/）
+ * 运行：npm test（= vitest run）
  */
-import test from 'node:test'
+import { test } from 'vitest'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {brand, cssVars, fontSize, lift, neutral, palette, radius, shadow, antdTheme} from '../src/components/ui/tokens.js'
+import { mergeTheme } from '../src/components/Layout/index.jsx'
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const UI_DIR = path.join(REPO_ROOT, 'src', 'components', 'ui')
@@ -150,23 +151,10 @@ test('AppLayout 注入 ConfigProvider(antdTheme)，宿主可局部覆盖', async
     const src = fs.readFileSync(LAYOUT_PATH, 'utf8')
     assert.match(src, /import \{antdTheme\} from '\.\.\/ui\/tokens'/)
     assert.match(src, /<ConfigProvider theme=\{mergeTheme\(theme\)\}>/)
-    const {createServer} = await import('vite')
-    const vite = await createServer({
-        root: REPO_ROOT,
-        logLevel: 'error',
-        ssr: {resolve: {externalConditions: ['node', 'module-sync']}},
-        server: {middlewareMode: true},
-        appType: 'custom',
-    })
-    try {
-        const {mergeTheme} = await vite.ssrLoadModule('/src/components/Layout/index.jsx')
-        assert.deepEqual(mergeTheme(), antdTheme)
-        const merged = mergeTheme({token: {colorPrimary: '#111111'}, components: {Card: {borderRadiusLG: 0}}})
-        assert.equal(merged.token.colorPrimary, '#111111')
-        assert.equal(merged.token.borderRadius, 8, '宿主只覆盖一个 token 时其余认知 token 必须保留')
-        assert.deepEqual(merged.components.Card, {borderRadiusLG: 0}, 'component 按组件整体替换')
-        assert.equal(merged.components.Menu.itemSelectedBg, '#e8f3ff')
-    } finally {
-        await vite.close()
-    }
+    assert.deepEqual(mergeTheme(), antdTheme)
+    const merged = mergeTheme({token: {colorPrimary: '#111111'}, components: {Card: {borderRadiusLG: 0}}})
+    assert.equal(merged.token.colorPrimary, '#111111')
+    assert.equal(merged.token.borderRadius, 8, '宿主只覆盖一个 token 时其余认知 token 必须保留')
+    assert.deepEqual(merged.components.Card, {borderRadiusLG: 0}, 'component 按组件整体替换')
+    assert.equal(merged.components.Menu.itemSelectedBg, '#e8f3ff')
 })

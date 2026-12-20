@@ -30,7 +30,8 @@
     "build": "vite build",
     "dev": "vite build --watch",
     "prepublishOnly": "vite build",
-    "test": "node --test test/*.test.mjs"
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@codemirror/lang-java": "^6.0.2",
@@ -57,15 +58,21 @@
   },
   "devDependencies": {
     "@ant-design/icons": "^6.1.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.10.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.7",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^4.2.1",
     "antd": "^6.3.3",
     "axios": "^1.16.1",
+    "jsdom": "^25.0.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.13.1",
-    "vite": "^6.4.5"
+    "vite": "^6.4.5",
+    "vitest": "^4.1.12"
   },
   "repository": {
     "type": "git",

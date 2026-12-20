@@ -1,9 +1,6 @@
 /**
  * blocks.css / blocks.jsx —— 「认知范式」块级结构件守卫测试（lead 008 §26）。
  *
- * 沿用本仓惯例：node:test + .mjs，零新增依赖；
- * .jsx 用 Vite SSR 现场编译，react-dom/server 渲染成 HTML 断言。
- *
  * 守的是什么（机械判据，对齐认知 ui-style-guide.md §1/§3/§10）：
  *   - 页面级零阴影：唯一允许出现阴影的是浮层 .zfc-overlay
  *   - 贴边：.zfc-bleed 用 calc(-1 * var(--zfc-page-x)) 反向外扩
@@ -11,21 +8,21 @@
  *   - 圆角：贴边外层 0，页内面板 8px
  *   - 分栏：栏间零间隙 + 1px 竖线 + 抓手 role=separator
  *
- * 运行：npm test（= node --test test/）
+ * React 结构件此前经 Vite SSR 出 HTML；vitest 后直接 import JSX 渲染，断言不变。
+ *
+ * 运行：npm test（= vitest run）
  */
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { createServer } from 'vite';
+import * as blocks from '../src/components/ui/blocks.jsx';
 
-const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(TEST_DIR, '..');
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CSS_PATH = path.join(REPO_ROOT, 'src', 'components', 'ui', 'blocks.css');
-const JSX_PATH = path.join(REPO_ROOT, 'src', 'components', 'ui', 'blocks.jsx');
 
 const css = fs.readFileSync(CSS_PATH, 'utf8');
 
@@ -129,25 +126,8 @@ test('样式表不含硬编码品牌色（除 token 默认值外）', () => {
 });
 
 /* ------------------------------------------------------------------ *
- * 2) React 结构件
+ * 2) React 结构件（直接 import 渲染）
  * ------------------------------------------------------------------ */
-
-let vite;
-let blocks;
-
-test.before(async () => {
-    vite = await createServer({
-        root: REPO_ROOT,
-        logLevel: 'error',
-        server: { middlewareMode: true },
-        appType: 'custom',
-    });
-    blocks = await vite.ssrLoadModule('/src/components/ui/blocks.jsx');
-});
-
-test.after(async () => {
-    await vite?.close();
-});
 
 test('Panel 四段结构渲染出范式类名', () => {
     const html = renderToStaticMarkup(createElement(
@@ -210,4 +190,30 @@ test('SplitLayout 受控宽度优先于内部状态', () => {
         '右',
     ));
     assert.match(html, /--zfc-split-w: ?300px/);
+});
+
+test('交互：抓手键盘左右调宽（Shift 大步长），双击复位默认宽', async () => {
+    const { render, fireEvent } = await import('@testing-library/react');
+    const userEvent = (await import('@testing-library/user-event')).default;
+    const user = userEvent.setup();
+    const { container } = render(createElement(
+        blocks.SplitLayout,
+        {side: createElement('span', null, '左'), defaultSideWidth: 240},
+        createElement('span', null, '右'),
+    ));
+    const handle = container.querySelector('.zfc-split-handle');
+    expect(handle.getAttribute('role')).toBe('separator');
+    expect(handle).toHaveAttribute('aria-orientation', 'vertical');
+    expect(handle).toHaveAttribute('aria-label', '调整左栏宽度');
+    const splitStyle = () => container.querySelector('.zfc-split').getAttribute('style');
+
+    // 初始 240；ArrowRight +12 → 252
+    fireEvent.keyDown(handle, { key: 'ArrowRight' });
+    expect(splitStyle()).toMatch(/--zfc-split-w:\s*252px/);
+    // Shift+ArrowLeft -40 → 212
+    fireEvent.keyDown(handle, { key: 'ArrowLeft', shiftKey: true });
+    expect(splitStyle()).toMatch(/--zfc-split-w:\s*212px/);
+    // 双击复位默认宽 240
+    await user.dblClick(handle);
+    expect(splitStyle()).toMatch(/--zfc-split-w:\s*240px/);
 });

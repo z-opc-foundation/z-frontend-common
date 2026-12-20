@@ -1,8 +1,8 @@
 /**
- * unwrapResponse 单测（node:test + .mjs，零新增依赖）。
- * 直接 import 源码 services/request.js —— 它只依赖 axios/antd，不涉及 JSX，Node 下可直接加载。
+ * unwrapResponse 单测（vitest；node:assert 兼容沿用，断言体不变）。
+ * 直接 import 源码 services/request.js —— 它只依赖 axios/antd，不涉及 JSX，可直接加载。
  */
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { unwrapResponse } from '../src/services/request.js';
 

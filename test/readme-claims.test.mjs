@@ -13,11 +13,10 @@
  * - README 侧的数字**一律在核对当下现解析**（本文件不缓存 README 侧数值），
  *   事实对象里只装源码侧的事实 —— 否则尺子会退化成恒等式比较，改了 README 也不红。
  *
- * ⚠ 本仓没有测试框架，源码是 .jsx —— 本文件刻意用 node:test + .mjs，
- * **零新增依赖**，且只读文本不 import JSX（import 会因 JSX 语法直接炸）。
- * 运行：npm test（= node --test test/）
+ * ⚠ 源码是 .jsx，本文件刻意只读文本不 import JSX（import 会因 JSX 语法直接炸）。
+ * 运行：npm test（= vitest run）
  */
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';

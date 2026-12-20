@@ -1,10 +1,8 @@
 /**
  * useListFilter / filterRows 行为测试（lead 008 §2 强制规则 3 的客户端过滤口径）。
  *
- * 为什么只测纯函数不测 hook：
- *   本仓没有测试框架，且 hook 的行为 = filterRows + 一个 state；
- *   filterRows 是纯函数，直接 import 源码断言即可，不需要 React 渲染环境。
- *   （hook 那一层由 z-product 等真实页面在浏览器里验证。）
+ * 纯函数断言沿用原口径；hook 层用 @testing-library/react 的 renderHook 真跑
+ * （此前「本仓没有测试框架」只能测纯函数，现在 hook 也能直接钉）。
  *
  * 关注的是「口径会不会悄悄变」：
  *   - 大小写不敏感
@@ -12,36 +10,12 @@
  *   - null/undefined 字段不参与匹配（否则 String(null)="null" 会误命中每一行）
  *   - 空关键字原样返回（不过滤）
  *
- * 运行：npm test（= node --test test/）
+ * 运行：npm test（= vitest run）
  */
-import test from 'node:test';
+import { test, describe } from 'vitest';
 import assert from 'node:assert/strict';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
-
-const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(TEST_DIR, '..');
-
-/** 把 .js 源码用 Vite 现场编译后取回 ESM 导出（不引额外依赖）。 */
-async function loadModule() {
-    const server = await createServer({
-        root: REPO_ROOT,
-        logLevel: 'silent',
-        server: { middlewareMode: true },
-        appType: 'custom',
-    });
-    try {
-        const url = '/src/components/ui/useListFilter.js';
-        const mod = await server.ssrLoadModule(url);
-        return mod;
-    } finally {
-        await server.close();
-    }
-}
-
-const mod = await loadModule();
-const { filterRows } = mod;
+import { renderHook, act } from '@testing-library/react';
+import { filterRows, useListFilter, default as useListFilterDefault } from '../src/components/ui/useListFilter.js';
 
 const ROWS = [
     {id: 'P-001', name: '智能客服', owner: 'alice', remark: null},
@@ -90,6 +64,48 @@ test('keys 为空串时不过滤（宁可不筛，也不要把整张表筛空）
 });
 
 test('导出了 hook 本体', () => {
-    assert.equal(typeof mod.useListFilter, 'function');
-    assert.equal(typeof mod.default, 'function');
+    assert.equal(typeof useListFilter, 'function');
+    assert.equal(useListFilterDefault, useListFilter);
+});
+
+describe('hook 层（renderHook 真跑 useState/useMemo）', () => {
+    test('setKeyword 后 filtered 跟着变，reset 清空回全量', () => {
+        const { result } = renderHook(() => useListFilter(ROWS, 'id,name'));
+        assert.equal(result.current.keyword, '');
+        assert.equal(result.current.filtered.length, 3);
+
+        act(() => result.current.setKeyword('风控'));
+        assert.equal(result.current.keyword, '风控');
+        assert.deepEqual(result.current.filtered.map(r => r.id), ['P-002', 'P-003']);
+
+        act(() => result.current.reset());
+        assert.equal(result.current.keyword, '');
+        assert.equal(result.current.filtered.length, 3);
+    });
+
+    test('rows 引用变化会重算过滤（useMemo 依赖跟 rows 走）', () => {
+        const { result, rerender } = renderHook(({ rows }) => useListFilter(rows, 'name'), {
+            initialProps: { rows: ROWS },
+        });
+        act(() => result.current.setKeyword('客服'));
+        assert.deepEqual(result.current.filtered.map(r => r.id), ['P-001']);
+
+        rerender({ rows: [ROWS[0]] });
+        assert.deepEqual(result.current.filtered.map(r => r.id), ['P-001']);
+        rerender({ rows: [ROWS[1]] });
+        assert.deepEqual(result.current.filtered.map(r => r.id), []);
+    });
+
+    test('keys 用字面量数组传参时 memo 不失效（引用稳定归一化）', () => {
+        // 每次 rerender 都传新数组实例，过滤结果必须依然正确 ——
+        // 若 keys 归一化失效，依赖每次不等只会多算（结果仍对），真正要防的是
+        // keySig 参与依赖后结果与字符串口径不一致。
+        const { result, rerender } = renderHook(({ keys }) => useListFilter(ROWS, keys), {
+            initialProps: { keys: ['id', 'name'] },
+        });
+        act(() => result.current.setKeyword('003'));
+        assert.deepEqual(result.current.filtered.map(r => r.id), ['P-003']);
+        rerender({ keys: ['id', 'name'] });
+        assert.deepEqual(result.current.filtered.map(r => r.id), ['P-003']);
+    });
 });
