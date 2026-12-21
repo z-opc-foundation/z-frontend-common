@@ -24,6 +24,8 @@ import ErrorBoundary from './components/ErrorBoundary/index.jsx'
 import { createRequest, setupInterceptors, unwrapResponse, request, authRequest } from './services/request.js'
 
 export { createRequest, setupInterceptors, unwrapResponse, request, authRequest }
+// §26.5 身份自证约定：组件包在任何宿主里用同源 cookie 说话（空 Bearer 头自动删）
+export { cookieFetch } from './services/identity.js'
 
 // 0.1.1 default 桶契约原样保留（Ge 对象），老调用方 `import zfc from '@yuku123/z-frontend-common'` 不断
 //
