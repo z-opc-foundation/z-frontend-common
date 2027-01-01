@@ -2,9 +2,9 @@
 
 > z-opc-foundation 全仓共享前端基座 —— lead 008《前端开发规范》§1-§16 的唯一承载仓。
 
-工作区内 **64** 个 `*-suit` 工程通过同一份 AppLayout / LoginPage 获得一致的
-左菜单架子、登录流程与右上角用户组件；**58** 个 `*-component` 工程声明依赖本包
-（其中 **57** 个在源码里真的 import）。
+工作区内 **67** 个 `*-suit` 工程通过同一份 AppLayout / LoginPage 获得一致的
+左菜单架子、登录流程与右上角用户组件；**61** 个 `*-component` 工程声明依赖本包
+（其中 **60** 个在源码里真的 import）。
 消费方更新依赖或使用工作区源码别名后，才能获得本仓的最新改动。
 
 ---
@@ -30,7 +30,7 @@
 | `EmptyState` | **已实装**：`src/components/ui/EmptyState.jsx`（44×44 触控目标、默认标题「暂无数据」、可选 action 按钮），由扁平 ui 桶导出 |
 | `StatusTag` / `defaultStatusMap` | 0.1.1 契约原样保留 |
 | `ErrorBoundary` | 0.1.1 契约原样保留（antd Result 形态重绘） |
-| `createRequest(options)` | axios 实例工厂：`{baseURL='/api', timeout=10000, tokenKey='token', userInfoKey='userInfo', unauthorizedRedirect='/login'}`；58 个 `*-component` 工程声明依赖本包 |
+| `createRequest(options)` | axios 实例工厂：`{baseURL='/api', timeout=10000, tokenKey='token', userInfoKey='userInfo', unauthorizedRedirect='/login'}`；61 个 `*-component` 工程声明依赖本包 |
 | `request` / `authRequest` | 预建实例（`createRequest()` 双份，0.1.1 契约） |
 | `setupInterceptors` | 拦截器装配（Bearer token 注入 + 401 清凭跳登录 + 响应解包） |
 | `cookieFetch(input, init?)` | §26.5 身份自证 fetch：`credentials:"include"` 强制同源 cookie 通道，Authorization 为空 `Bearer` 头时自动删除（闸门对空 Bearer 直接 401 且不走 cookie 兜底） |
